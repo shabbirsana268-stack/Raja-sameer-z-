@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannat Fashion Hub | Women's Fashion</title>
+<style>
+:root{
+  --cream:#f8f2e9;
+  --beige:#eadcc9;
+  --gold:#b58b54;
+  --gold-light:#d9bb8d;
+  --brown:#49362b;
+  --dark:#30231d;
+  --white:#fffdf9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:Georgia,'Times New Roman',serif;
+}
+button,input,textarea{font-family:Arial,sans-serif}
+.topbar{
+  background:var(--dark);
+  color:#f5dfbd;
+  text-align:center;
+  padding:9px;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+}
+header{
+  background:var(--cream);
+  padding:25px 15px 21px;
+  text-align:center;
+  border-bottom:1px solid #e4d3bb;
+}
+.brand{
+  font-size:clamp(25px,5vw,39px);
+  letter-spacing:4px;
+  font-weight:bold;
+  color:var(--brown);
+}
+.brand span{color:var(--gold)}
+.tagline{
+  font:11px Arial,sans-serif;
+  letter-spacing:4px;
+  color:#947653;
+  margin-top:9px;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:2px;
+  background:#e9ddce;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 12px #30231d15;
+}
+nav button{
+  background:none;
+  border:0;
+  padding:16px 13px;
+  color:var(--brown);
+  font-size:12px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+nav button:hover,nav button.selected{
+  color:#966b36;
+  background:#f8f2e9;
+}
+.page{
+  display:none;
+  max-width:1250px;
+  margin:auto;
+  padding:35px 18px 55px;
+}
+.page.active{display:block}
+.hero{
+  min-height:370px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 20px;
+  background:
+    radial-gradient(ellipse at 50% 50%,#fffaf1 0%,#eee0cc 70%,#dfc9aa 100%);
+  border:1px solid #d8bd96;
+  outline:1px solid #d8bd96;
+  outline-offset:-9px;
+}
+.hero-inner{max-width:700px}
+.eyebrow{
+  color:#9a7548;
+  font:11px Arial,sans-serif;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(36px,7vw,65px);
+  font-weight:normal;
+  line-height:1.12;
+  margin:20px 0;
+}
+.hero h1 span{color:#a57c48;font-style:italic}
+.hero p{
+  font:14px/1.9 Arial,sans-serif;
+  color:#765e4b;
+  max-width:560px;
+  margin:0 auto 25px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 23px;
+  background:var(--brown);
+  color:white;
+  text-decoration:none;
+  border:1px solid var(--brown);
+  font:11px Arial,sans-serif;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  margin:5px;
+}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.section-heading{
+  text-align:center;
+  margin:40px 0 25px;
+}
+.section-heading small{
+  color:#a17a4c;
+  letter-spacing:3px;
+  font:10px Arial,sans-serif;
+}
+.section-heading h2{
+  font-size:32px;
+  font-weight:normal;
+  margin:10px 0;
+}
+.section-heading p{
+  font:13px/1.8 Arial,sans-serif;
+  color:#806c5b;
+  max-width:690px;
+  margin:0 auto;
+}
+.feature-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:30px 0;
+}
+.feature{
+  text-align:center;
+  padding:20px 10px;
+  background:#f1e6d8;
+  border:1px solid #e0cfb7;
+}
+.feature strong{display:block;font-size:15px;margin-bottom:8px}
+.feature p{font:12px/1.7 Arial,sans-serif;color:#806c5b;margin:0}
+.products{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:17px;
+}
+.product{
+  background:var(--white);
+  border:1px solid #e4d4c0;
+  padding:10px;
+  text-align:center;
+  transition:.2s;
+}
+.product:hover{
+  border-color:var(--gold);
+  box-shadow:0 7px 20px #49362b12;
+  transform:translateY(-3px);
+}
+.photo{
+  height:225px;
+  position:relative;
+  overflow:hidden;
+  background:#eee3d5;
+  border:1px dashed #bd9c70;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#886c4d;
+  font:12px/1.7 Arial,sans-serif;
+  padding:12px;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+  position:absolute;
+  inset:0;
+}
+.photo span{max-width:140px}
+.product h3{
+  font-size:15px;
+  font-weight:normal;
+  margin:13px 0 6px;
+}
+.product .sub{
+  color:#947d67;
+  font:10px Arial,sans-serif;
+}
+.price{
+  color:#a2763e;
+  font:bold 15px Arial,sans-serif;
+  margin:12px 0;
+}
+.upload{
+  display:block;
+  width:100%;
+  font-size:10px;
+  margin:10px 0;
+  color:#806c5b;
+}
+.order{
+  display:block;
+  background:var(--brown);
+  color:white;
+  text-decoration:none;
+  padding:11px 5px;
+  font:10px Arial,sans-serif;
+  letter-spacing:1px;
+}
+.order:hover{background:var(--gold)}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:25px;
+}
+.info-card{
+  background:var(--white);
+  padding:25px;
+  border:1px solid #e3d2bc;
+}
+.info-card h3{font-size:20px;font-weight:normal;margin-top:0}
+.info-card p,.long-text{
+  color:#796553;
+  font:13px/1.9 Arial,sans-serif;
+}
+.banner{
+  text-align:center;
+  background:#eaddcc;
+  padding:35px 20px;
+  border:1px solid #d8c3a5;
+  margin:25px 0;
+}
+.banner h2{font-size:29px;font-weight:normal}
+.banner p{font:13px/1.8 Arial,sans-serif}
+.contact-panel{
+  max-width:650px;
+  margin:20px auto;
+  padding:25px;
+  background:var(--white);
+  border:1px solid #e1cfb8;
+}
+.contact-panel input,.contact-panel textarea{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #d9c7af;
+  background:#fffdf9;
+  font-size:13px;
+}
+.contact-panel textarea{height:120px;resize:vertical}
+footer{
+  background:var(--dark);
+  color:#f3e4d1;
+  text-align:center;
+  padding:35px 15px;
+}
+footer h2{font-weight:normal;letter-spacing:3px}
+footer p{font:12px/1.8 Arial,sans-serif;color:#d6c2a8}
+footer a{color:#e4c18e}
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav button{padding:13px 9px}
+}
+@media(max-width:550px){
+  .page{padding:23px 11px 40px}
+  nav button{font-size:10px;padding:12px 7px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo{height:165px}
+  .product{padding:7px}
+  .product h3{font-size:13px}
+  .feature-strip{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .hero{min-height:340px}
+  .section-heading h2{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">A TOUCH OF TRADITION • A STYLE OF ELEGANCE</div>
+
+<header>
+  <div class="brand">JANNAT <span>FASHION</span> HUB</div>
+  <div class="tagline">WOMEN'S TRADITIONAL COLLECTION</div>
+</header>
+
+<nav>
+  <button class="selected" onclick="showPage('home',this)">HOME</button>
+  <button onclick="showPage('store',this)">STORE</button>
+  <button onclick="showPage('casual',this)">CASUAL</button>
+  <button onclick="showPage('luxury',this)">LUXURY</button>
+  <button onclick="showPage('work',this)">OUR WORK</button>
+  <button onclick="showPage('gallery',this)">GALLERY</button>
+  <button onclick="showPage('about',this)">ABOUT</button>
+  <button onclick="showPage('contact',this)">CONTACT</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Welcome to our boutique</div>
+      <h1>Elegance in Every <span>Thread</span></h1>
+      <p>Discover the beauty of traditional women's shalwar kameez. Explore graceful designs, beautiful fabrics and timeless fashion at Jannat Fashion Hub.</p>
+      <button class="btn" onclick="showPage('store')">EXPLORE COLLECTION</button>
+      <button class="btn gold" onclick="showPage('contact')">CONTACT US</button>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <div class="feature"><strong>Elegant Designs</strong><p>Traditional styles with graceful details.</p></div>
+    <div class="feature"><strong>Beautiful Collection</strong><p>Casual and special occasion styles.</p></div>
+    <div class="feature"><strong>Easy Ordering</strong><p>Contact us directly through WhatsApp.</p></div>
+  </div>
+
+  <div class="section-heading">
+    <small>SELECTED DESIGNS</small>
+    <h2>Featured Collection</h2>
+    <p>Explore our featured designs. Select a picture from your mobile Gallery to fill each space.</p>
+  </div>
+  <div class="products" id="home-products"></div>
+</section>
+
+<section id="store" class="page">
+  <div class="section-heading">
+    <small>SHOP YOUR STYLE</small>
+    <h2>Our Fashion Store</h2>
+    <p>Browse our traditional clothing collection. Choose your favourite design and contact us for ordering information.</p>
+  </div>
+  <div class="banner">
+    <h2>Beautiful Fashion, Timeless Tradition</h2>
+    <p>Explore the collection and discover your favourite shalwar kameez design.</p>
+  </div>
+  <div class="products" id="store-products"></div>
+  <div class="info-grid">
+    <div class="info-card"><h3>How to Order</h3><p>Select a design and click its WhatsApp order button. Send your message to discuss the design and availability.</p></div>
+    <div class="info-card"><h3>Collection Price</h3><p>Displayed price for each suit is Rs. 3,200. Please confirm availability and delivery details before placing your order.</p></div>
+  </div>
+</section>
+
+<section id="casual" class="page">
+  <div class="section-heading">
+    <small>EVERYDAY BEAUTY</small>
+    <h2>Casual Collection</h2>
+    <p>Simple, graceful and elegant traditional looks for everyday wear, family gatherings and casual occasions.</p>
+  </div>
+  <div class="products" id="casual-products"></div>
+  <div class="banner"><h2>Style for Every Day</h2><p>Showcase your favourite casual shalwar kameez designs in this collection.</p></div>
+</section>
+
+<section id="luxury" class="page">
+  <div class="section-heading">
+    <small>GRACEFUL OCCASIONS</small>
+    <h2>Luxury Collection</h2>
+    <p>A special space for elegant embroidered fabrics, festive designs and beautiful occasion-wear shalwar kameez.</p>
+  </div>
+  <div class="products" id="luxury-products"></div>
+  <div class="banner"><h2>Make Every Occasion Special</h2><p>Present your premium designs in a beautiful boutique-style collection.</p></div>
+</section>
+
+<section id="work" class="page">
+  <div class="section-heading">
+    <small>OUR CREATIVE COLLECTION</small>
+    <h2>Our Work</h2>
+    <p>Discover selected fashion designs and our clothing presentation. Upload your own product photographs to showcase your work.</p>
+  </div>
+  <div class="products" id="work-products"></div>
+  <div class="info-grid">
+    <div class="info-card"><h3>Our Presentation</h3><p>We believe traditional fashion deserves a beautiful presentation. Each design can be displayed with its own photograph and price.</p></div>
+    <div class="info-card"><h3>Our Collection</h3><p>Our focus is women's traditional shalwar kameez, with a collection that can include everyday and special occasion designs.</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="page">
+  <div class="section-heading">
+    <small>STYLE INSPIRATION</small>
+    <h2>Fashion Gallery</h2>
+    <p>Explore the visual collection of Jannat Fashion Hub. Add your favourite suit photographs to create your own gallery.</p>
+  </div>
+  <div class="products" id="gallery-products"></div>
+</section>
+
+<section id="about" class="page">
+  <div class="section-heading">
+    <small>OUR IDENTITY</small>
+    <h2>About Jannat Fashion Hub</h2>
+    <p>Traditional fashion presented with simplicity, elegance and care.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><h3>Who We Are</h3><p>Jannat Fashion Hub is an online fashion boutique focused on women's traditional shalwar kameez and fabric designs.</p></div>
+    <div class="info-card"><h3>Our Fashion Vision</h3><p>Our aim is to showcase beautiful traditional clothing through an elegant and easy-to-use online shopping experience.</p></div>
+    <div class="info-card"><h3>Our Collections</h3><p>Explore casual styles, luxury designs, selected work and our fashion gallery. Each section has space for your own product photographs.</p></div>
+    <div class="info-card"><h3>Our Price</h3><p>The displayed price for each suit is Rs. 3,200. Customers can contact us to ask about availability and order details.</p></div>
+  </div>
+  <div class="banner"><h2>Thank You for Visiting</h2><p>Jannat Fashion Hub — A touch of tradition, a style of elegance.</p></div>
+</section>
+
+<section id="contact" class="page">
+  <div class="section-heading">
+    <small>WE WOULD LOVE TO HEAR FROM YOU</small>
+    <h2>Contact Us</h2>
+    <p>Have a question about a design? Send us a message and get in touch.</p>
+  </div>
+  <div class="contact-panel">
+    <h2 style="text-align:center;font-weight:normal">Jannat Fashion Hub</h2>
+    <p style="text-align:center;font:13px Arial;color:#806c5b">WhatsApp: 03135520648</p>
+    <input id="customerName" type="text" placeholder="Your Name">
+    <input id="customerPhone" type="tel" placeholder="Your Phone Number">
+    <textarea id="customerMessage" placeholder="Write your message or design details"></textarea>
+    <button class="btn" style="width:100%" onclick="sendMessage()">SEND MESSAGE ON WHATSAPP</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>JANNAT FASHION HUB</h2>
+  <p>WOMEN'S TRADITIONAL COLLECTION</p>
+  <p>Elegance • Tradition • Beautiful Fashion</p>
+  <p>WhatsApp: 03135520648</p>
+  <p><a href="https://wa.me/923135520648" target="_blank">Chat With Us</a></p>
+  <p>© 2026 Jannat Fashion Hub. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+  if(button) button.classList.add('selected');
+  else {
+    const navButtons=[...document.querySelectorAll('nav button')];
+    const match=navButtons.find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+    if(match)match.classList.add('selected');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function createProducts(containerId,count,section){
+  const container=document.getElementById(containerId);
+  for(let i=1;i<=count;i++){
+    const card=document.createElement('article');
+    card.className='product';
+    const title=section+' Design '+String(i).padStart(2,'0');
+    card.innerHTML=`
+      <div class="photo">
+        <span>YOUR SUIT<br>PHOTO GOES HERE</span>
+        <img alt="Uploaded shalwar kameez design">
+      </div>
+      <input class="upload" type="file" accept="image/*" aria-label="Upload suit picture">
+      <h3>${title}</h3>
+      <div class="sub">WOMEN'S SHALWAR KAMEEZ</div>
+      <div class="price">Rs. 3,200</div>
+      <a class="order" target="_blank" rel="noopener">ORDER ON WHATSAPP</a>
+    `;
+    const fileInput=card.querySelector('.upload');
+    const img=card.querySelector('img');
+    const placeholder=card.querySelector('.photo span');
+    fileInput.addEventListener('change',function(){
+      const file=this.files && this.files[0];
+      if(!file)return;
+      if(!file.type.startsWith('image/')){
+        alert('Please select an image.');
+        return;
+      }
+      const reader=new FileReader();
+      reader.onload=function(event){
+        img.src=event.target.result;
+        img.style.display='block';
+        placeholder.style.display='none';
+      };
+      reader.readAsDataURL(file);
+    });
+    const message='Assalam o Alaikum! I am interested in '+title+'. The displayed price is Rs. 3,200. Please share availability and order details.';
+    card.querySelector('.order').href='https://wa.me/923135520648?text='+encodeURIComponent(message);
+    container.appendChild(card);
+  }
+}
+
+createProducts('home-products',10,'Featured');
+createProducts('store-products',5,'Store');
+createProducts('casual-products',5,'Casual');
+createProducts('luxury-products',5,'Luxury');
+createProducts('work-products',5,'Our Work');
+createProducts('gallery-products',5,'Gallery');
+
+function sendMessage(){
+  const name=document.getElementById('customerName').value.trim();
+  const phone=document.getElementById('customerPhone').value.trim();
+  const message=document.getElementById('customerMessage').value.trim();
+  if(!name || !message){
+    alert('Please enter your name and message.');
+    return;
+  }
+  const text='Assalam o Alaikum! My name is '+name+'. My phone number is '+phone+'. Message: '+message;
+  window.open('https://wa.me/923135520648?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
